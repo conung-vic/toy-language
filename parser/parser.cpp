@@ -38,6 +38,11 @@ namespace toy
 		program();
 	}
 
+	bool parser::good()
+	{
+		return m_lexer.peek().what() != token::Eof;
+	}
+
 	void parser::program()
 	{
 		expr();

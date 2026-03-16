@@ -4,10 +4,15 @@
 namespace toy::ast
 {
 	enum class node_kind : std::uint8_t {
+		List,
+
 		LiteralExpr,
+		IdExpr,
 		ParenExpr,
 		UnaryExpr,
-		BinaryExpr
+		BinaryExpr,
+
+		VarDecl
 	};
 
 	class node

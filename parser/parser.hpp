@@ -1,6 +1,15 @@
 #pragma once
 #include "lex.hpp"
 #include "ast/builder.hpp"
+#include <unordered_map>
+
+namespace toy::ast
+{
+	class decl
+	{
+
+	};
+}
 
 namespace toy
 {
@@ -23,7 +32,11 @@ namespace toy
 		void operator()(input_t input);
 
 	private:
+		bool good();
 		void program();
+
+		void declaration();
+		void var_decl();
 		void expr();
 
 		void add_expr();
@@ -33,9 +46,10 @@ namespace toy
 		void primary_expr();
 		void paren_expr();
 		void literal_expr();
-
+		void id_expr();
 	private:
 		lex m_lexer;
 		ast::builder* m_builder;
+		std::unordered_map<input_t, ast::decl*> m_symTab;
 	};
 }

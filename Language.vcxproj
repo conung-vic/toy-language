@@ -129,6 +129,7 @@
   <ItemGroup>
     <ClCompile Include="Language.cpp" />
     <ClCompile Include="parser\ast\builder.cpp" />
+    <ClCompile Include="parser\ast\decl.cpp" />
     <ClCompile Include="parser\ast\expr.cpp" />
     <ClCompile Include="parser\ast\visitor.cpp" />
     <ClCompile Include="parser\lex.cpp" />
@@ -138,6 +139,7 @@
     <ClInclude Include="parser\ast\ast.hpp" />
     <ClInclude Include="parser\ast\base.hpp" />
     <ClInclude Include="parser\ast\builder.hpp" />
+    <ClInclude Include="parser\ast\decl.hpp" />
     <ClInclude Include="parser\ast\expr.hpp" />
     <ClInclude Include="parser\ast\visitor.hpp" />
     <ClInclude Include="parser\lex.hpp" />

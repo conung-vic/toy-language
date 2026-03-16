@@ -1,5 +1,5 @@
 #include "expr.hpp"
-//#include "parser/ast/decl.hpp"
+#include "decl.hpp"
 
 namespace toy::ast
 {
@@ -11,6 +11,21 @@ namespace toy::ast
 	const token& lit_expr::value() const noexcept
 	{
 		return m_value;
+	}
+
+	id_expr::id_expr(decl& declaration) noexcept :
+		expr { node::IdExpr },
+		m_decl { &declaration}
+	{ }
+
+	const decl& id_expr::declaration() const noexcept
+	{
+		return *m_decl;
+	}
+
+	const token& id_expr::name() const noexcept
+	{
+		return m_decl->name();
 	}
 
 	paren_expr::paren_expr(node& internal) noexcept :

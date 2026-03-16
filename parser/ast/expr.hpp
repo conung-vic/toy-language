@@ -39,6 +39,25 @@ namespace toy::ast
 		token m_value;
 	};
 
+	class id_expr : public expr
+	{
+	public:
+		id_expr() = delete;
+		~id_expr() = default;
+
+		id_expr(const id_expr&) = delete;
+		id_expr& operator=(const id_expr&) = delete;
+		id_expr(id_expr&&) = delete;
+		id_expr& operator=(id_expr&&) = delete;
+
+		explicit id_expr(decl& declaration) noexcept;
+	public:
+		const decl& declaration() const noexcept;
+		const token& name() const noexcept;
+	private:
+		decl* m_decl;
+	};
+
 	class paren_expr : public expr
 	{
 	public:
